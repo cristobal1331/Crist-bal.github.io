@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi San Valentín?</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    max-width:400px;
+    width:90%;
+    position:relative;
+}
+
+h1{
+    color:#e91e63;
+}
+
+p{
+    font-size:18px;
+}
+
+button{
+    padding:15px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+    position:relative;
+}
+
+#si{
+    background:#e91e63;
+    color:white;
+}
+
+#si:hover{
+    transform:scale(1.1);
+}
+
+#no{
+    background:#ccc;
+}
+
+#mensajeFinal{
+    display:none;
+    margin-top:20px;
+    font-size:20px;
+    color:#e91e63;
+    animation:fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.corazon{
+    position:fixed;
+    font-size:24px;
+    animation:flotar 4s linear forwards;
+}
+
+@keyframes flotar{
+    from{transform:translateY(100vh); opacity:1;}
+    to{transform:translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Andrea 💕</h1>
+    <p>¿Quieres ser mi San Valentín?</p>
+    <button id="si">¡Sí! ❤️</button>
+    <button id="no">No 🙈</button>
+
+    <div id="mensajeFinal">
+        ¡Sabía que dirías que sí! 🌹<br><br>
+        Prepárate para una noche especial con cervecitas, papitas, música suave
+        y todo mi amor para ti 💖
+    </div>
+</div>
+
+<script>
+
+const si = document.getElementById("si");
+const no = document.getElementById("no");
+const mensaje = document.getElementById("mensajeFinal");
+
+si.addEventListener("click", ()=>{
+    mensaje.style.display="block";
+    si.style.display="none";
+    no.style.display="none";
+
+    setInterval(()=>{
+        const heart = document.createElement("div");
+        heart.className="corazon";
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"vw";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),4000);
+    },300);
+});
+
+no.addEventListener("mouseover", ()=>{
+    const x = Math.random()*300 - 150;
+    const y = Math.random()*200 - 100;
+    no.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+</script>
+
+</body>
+</html>
